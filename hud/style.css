@@ -6,7 +6,8 @@
     --c-thirst: #06B6D4;
     --c-energy: #FACC15;
     --bg-dark: rgba(12, 14, 18, 0.72);
-    --border-soft: rgba(255, 255, 255, 0.12);
+    --map-ocean: #141820;
+    --border-soft: rgba(255, 255, 255, 0.14);
     --text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
@@ -196,7 +197,7 @@ html, body {
 }
 
 /* =========================================================
-   BASE ESQUERDA: MINIMAPA + 5 ANEIS DE STATUS
+   BASE ESQUERDA: MINIMAPA GTA V + 5 ANEIS DE STATUS
    ========================================================= */
 .hud-bottom-left {
     position: absolute;
@@ -207,65 +208,126 @@ html, body {
     gap: 20px;
 }
 
-/* Espaco do Minimapa (pronto para mapa dark GTA SA ou modo transparente) */
 .minimap-slot {
     position: relative;
-    width: 172px;
-    height: 158px;
+    width: 184px;
+    height: 164px;
     border-radius: 10px;
-    background: var(--bg-dark);
-    border: 1px solid var(--border-soft);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    overflow: visible;
+    background: var(--map-ocean);
+    border: 1.5px solid var(--border-soft);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
 }
 
-.minimap-slot.native-spacer {
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
-}
-
-.minimap-slot.native-spacer > * {
-    display: none;
-}
-
-.minimap-grid {
+.minimap-viewport {
+    position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 9px;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 24px 24px;
+    border-radius: 8.5px;
+    overflow: hidden;
+    background: var(--map-ocean);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
 }
 
-.minimap-north {
+.minimap-rotate {
     position: absolute;
-    top: -9px;
+    top: 50%;
     left: 50%;
-    transform: translateX(-50%);
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #111318;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 800;
-    color: #FFFFFF;
+    width: 0;
+    height: 0;
+    will-change: transform;
+    transition: transform 0.1s linear;
+}
+
+.minimap-translate {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+    transition: transform 0.1s linear;
+}
+
+.minimap-img {
+    display: block;
+    width: 2048px;
+    height: 2048px;
+    max-width: none;
+    /* Ajuste leve para manter estetica dark consistente; remova se o seu map.webp ja estiver no tom exato */
+    filter: brightness(0.95) contrast(1.05);
 }
 
 .minimap-arrow {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 18px;
-    height: 18px;
-    transform: translate(-50%, -50%);
+    width: 17px;
+    height: 17px;
+    margin-left: -8.5px;
+    margin-top: -8.5px;
     color: #FFFFFF;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+    z-index: 4;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.95));
+    will-change: transform;
+    transition: transform 0.1s linear;
+}
+
+.minimap-blip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 11px;
+    height: 11px;
+    margin-left: -5.5px;
+    margin-top: -5.5px;
+    border-radius: 50%;
+    background: #EF4444;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+    z-index: 3;
+    transition: transform 0.1s linear;
+}
+
+.minimap-blip.hidden {
+    display: none;
+}
+
+.minimap-north {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    margin-top: -10px;
+    border-radius: 50%;
+    background: #111318;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: #FFFFFF;
+    z-index: 6;
+    will-change: transform;
+}
+
+.minimap-interior {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: rgba(12, 14, 18, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.minimap-interior.hidden {
+    display: none;
 }
 
 /* Status Rings */
@@ -337,8 +399,6 @@ html, body {
     filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.65));
 }
 
-.icon-health { color: #FFFFFF; }
-
 .stat-value {
     font-size: 11px;
     font-weight: 600;
@@ -347,7 +407,6 @@ html, body {
     font-variant-numeric: tabular-nums;
 }
 
-/* Alerta critico (<= 20%) */
 .status-item.critical .ring-wrap {
     animation: hud-pulse 1.2s infinite ease-in-out;
 }
