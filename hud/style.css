@@ -1,0 +1,409 @@
+:root {
+    --volts-blue: #2F80ED;
+    --c-health: #EF4444;
+    --c-armour: #E2E8F0;
+    --c-hunger: #F97316;
+    --c-thirst: #06B6D4;
+    --c-energy: #FACC15;
+    --bg-dark: rgba(12, 14, 18, 0.72);
+    --border-soft: rgba(255, 255, 255, 0.12);
+    --text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #FFFFFF;
+}
+
+.hud-root {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+.hud-root.hidden {
+    opacity: 0;
+}
+
+/* =========================================================
+   TOPO ESQUERDO: BRANDING + ID / LVL
+   ========================================================= */
+.hud-brand {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    text-shadow: var(--text-shadow);
+}
+
+.brand-bar {
+    width: 3px;
+    border-radius: 2px;
+    background: var(--volts-blue);
+    box-shadow: 0 0 10px rgba(47, 128, 237, 0.7);
+}
+
+.brand-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+}
+
+.brand-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    letter-spacing: 1.6px;
+    line-height: 1;
+}
+
+.brand-volts {
+    color: var(--volts-blue);
+    font-weight: 800;
+}
+
+.brand-rp {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.brand-sep {
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 400;
+}
+
+.brand-sub {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+.brand-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.78);
+    font-variant-numeric: tabular-nums;
+}
+
+.brand-meta strong {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.meta-dot {
+    color: var(--volts-blue);
+}
+
+/* =========================================================
+   TOPO DIREITO: DINHEIRO + RELOGIO
+   ========================================================= */
+.hud-top-right {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    text-shadow: var(--text-shadow);
+}
+
+.top-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.money-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.hud-money {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    font-variant-numeric: tabular-nums;
+}
+
+.money-delta {
+    position: absolute;
+    top: 26px;
+    right: 0;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.money-delta.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.money-delta.pos {
+    color: #4ADE80;
+}
+
+.money-delta.neg {
+    color: #F87171;
+}
+
+.top-sep {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.clock-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.clock-icon {
+    width: 17px;
+    height: 17px;
+    color: rgba(255, 255, 255, 0.9);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
+}
+
+.hud-clock {
+    font-size: 19px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   BASE ESQUERDA: MINIMAPA + 5 ANEIS DE STATUS
+   ========================================================= */
+.hud-bottom-left {
+    position: absolute;
+    bottom: 26px;
+    left: 28px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+/* Espaco do Minimapa (pronto para mapa dark GTA SA ou modo transparente) */
+.minimap-slot {
+    position: relative;
+    width: 172px;
+    height: 158px;
+    border-radius: 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    overflow: visible;
+}
+
+.minimap-slot.native-spacer {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.minimap-slot.native-spacer > * {
+    display: none;
+}
+
+.minimap-grid {
+    width: 100%;
+    height: 100%;
+    border-radius: 9px;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.minimap-north {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #111318;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.minimap-arrow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translate(-50%, -50%);
+    color: #FFFFFF;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+}
+
+/* Status Rings */
+.status-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 4px;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: opacity 0.25s ease;
+}
+
+.status-item.dimmed {
+    opacity: 0.35;
+}
+
+.ring-wrap {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--bg-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 2.8;
+}
+
+.ring-fill {
+    fill: none;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-dasharray: 125.66;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.35s ease;
+}
+
+.ring-health { stroke: var(--c-health); }
+.ring-armour { stroke: var(--c-armour); }
+.ring-hunger { stroke: var(--c-hunger); }
+.ring-thirst { stroke: var(--c-thirst); }
+.ring-energy { stroke: var(--c-energy); }
+
+.stat-icon {
+    width: 18px;
+    height: 18px;
+    z-index: 1;
+    color: #FFFFFF;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.65));
+}
+
+.icon-health { color: #FFFFFF; }
+
+.stat-value {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: var(--text-shadow);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Alerta critico (<= 20%) */
+.status-item.critical .ring-wrap {
+    animation: hud-pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes hud-pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 14px rgba(239, 68, 68, 0.65);
+    }
+}
+
+/* =========================================================
+   BASE DIREITA: MICROFONE (VOICE)
+   ========================================================= */
+.hud-bottom-right {
+    position: absolute;
+    bottom: 28px;
+    right: 30px;
+}
+
+.voice-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.45);
+    transition: color 0.2s ease, filter 0.2s ease;
+}
+
+.voice-box.talking {
+    color: var(--volts-blue);
+    filter: drop-shadow(0 0 8px rgba(47, 128, 237, 0.75));
+}
+
+.voice-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.voice-dots {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.v-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: background 0.2s ease;
+}
+
+.v-dot.active {
+    background: currentColor;
+}
