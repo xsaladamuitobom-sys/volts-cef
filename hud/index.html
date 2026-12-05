@@ -48,15 +48,32 @@
             </div>
         </section>
 
-        <!-- BASE ESQUERDA: ESPACO DO MINIMAPA + 5 ANEIS DE STATUS -->
+        <!-- BASE ESQUERDA: MINIMAPA GTA SA + 5 ANEIS DE STATUS -->
         <section class="hud-bottom-left">
-            <!-- Container do minimapa (ocultavel se estiver usando o radar nativo por baixo) -->
             <div id="hud-minimap-slot" class="minimap-slot">
-                <div class="minimap-north">N</div>
-                <div class="minimap-grid"></div>
-                <svg class="minimap-arrow" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2L4.5 20.3l.7.7L12 18l6.8 3 .7-.7L12 2z"/>
-                </svg>
+                <div class="minimap-viewport">
+                    <div id="minimap-rotate" class="minimap-rotate">
+                        <div id="minimap-translate" class="minimap-translate">
+                            <img id="minimap-img" class="minimap-img" src="map.webp" alt="San Andreas Map" draggable="false">
+                        </div>
+                    </div>
+
+                    <!-- Marcador GPS (ponto no mapa ou fixado na borda) -->
+                    <div id="minimap-blip" class="minimap-blip hidden"></div>
+
+                    <!-- Seta central do jogador -->
+                    <svg id="minimap-arrow" class="minimap-arrow" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L4.5 20.3l.7.7L12 18l6.8 3 .7-.7L12 2z"/>
+                    </svg>
+
+                    <!-- Sobreposicao quando o jogador entra em um interior -->
+                    <div id="minimap-interior" class="minimap-interior hidden">
+                        <span>INTERIOR</span>
+                    </div>
+                </div>
+
+                <!-- Indicador Norte dinamico na borda -->
+                <div id="minimap-north" class="minimap-north">N</div>
             </div>
 
             <!-- 5 Aneis de Status -->
