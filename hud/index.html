@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOLTS RP — HUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="hud-root" class="hud-root">
+
+        <!-- TOPO ESQUERDO: BRANDING + ID / LVL -->
+        <header class="hud-brand">
+            <div class="brand-bar"></div>
+            <div class="brand-info">
+                <div class="brand-title">
+                    <span class="brand-volts">VOLTS</span>
+                    <span class="brand-rp">RP</span>
+                    <span class="brand-sep">|</span>
+                    <span class="brand-sub">ROLEPLAY</span>
+                </div>
+                <div class="brand-meta">
+                    <span>ID <strong id="hud-id">0</strong></span>
+                    <span class="meta-dot">&bull;</span>
+                    <span>LVL <strong id="hud-lvl">1</strong></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- TOPO DIREITO: DINHEIRO + RELOGIO -->
+        <section class="hud-top-right">
+            <div class="top-row">
+                <div class="money-wrap">
+                    <span id="hud-money" class="hud-money">$0</span>
+                    <span id="hud-money-delta" class="money-delta"></span>
+                </div>
+                <span class="top-sep">|</span>
+                <div class="clock-wrap">
+                    <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                    </svg>
+                    <span id="hud-clock" class="hud-clock">12:00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BASE ESQUERDA: ESPACO DO MINIMAPA + 5 ANEIS DE STATUS -->
+        <section class="hud-bottom-left">
+            <!-- Container do minimapa (ocultavel se estiver usando o radar nativo por baixo) -->
+            <div id="hud-minimap-slot" class="minimap-slot">
+                <div class="minimap-north">N</div>
+                <div class="minimap-grid"></div>
+                <svg class="minimap-arrow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L4.5 20.3l.7.7L12 18l6.8 3 .7-.7L12 2z"/>
+                </svg>
+            </div>
+
+            <!-- 5 Aneis de Status -->
+            <div class="status-group">
+                <!-- Vida -->
+                <div class="status-item" id="stat-health" data-stat="health">
+                    <div class="ring-wrap">
+                        <svg class="ring-svg" viewBox="0 0 48 48">
+                            <circle class="ring-bg" cx="24" cy="24" r="20"></circle>
+                            <circle class="ring-fill ring-health" cx="24" cy="24" r="20"></circle>
+                        </svg>
+                        <svg class="stat-icon icon-health" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <span class="stat-value" id="val-health">100%</span>
+                </div>
+
+                <!-- Colete -->
+                <div class="status-item" id="stat-armour" data-stat="armour">
+                    <div class="ring-wrap">
+                        <svg class="ring-svg" viewBox="0 0 48 48">
+                            <circle class="ring-bg" cx="24" cy="24" r="20"></circle>
+                            <circle class="ring-fill ring-armour" cx="24" cy="24" r="20"></circle>
+                        </svg>
+                        <svg class="stat-icon icon-armour" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                        </svg>
+                    </div>
+                    <span class="stat-value" id="val-armour">0%</span>
+                </div>
+
+                <!-- Fome -->
+                <div class="status-item" id="stat-hunger" data-stat="hunger">
+                    <div class="ring-wrap">
+                        <svg class="ring-svg" viewBox="0 0 48 48">
+                            <circle class="ring-bg" cx="24" cy="24" r="20"></circle>
+                            <circle class="ring-fill ring-hunger" cx="24" cy="24" r="20"></circle>
+                        </svg>
+                        <svg class="stat-icon icon-hunger" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
+                        </svg>
+                    </div>
+                    <span class="stat-value" id="val-hunger">100%</span>
+                </div>
+
+                <!-- Sede -->
+                <div class="status-item" id="stat-thirst" data-stat="thirst">
+                    <div class="ring-wrap">
+                        <svg class="ring-svg" viewBox="0 0 48 48">
+                            <circle class="ring-bg" cx="24" cy="24" r="20"></circle>
+                            <circle class="ring-fill ring-thirst" cx="24" cy="24" r="20"></circle>
+                        </svg>
+                        <svg class="stat-icon icon-thirst" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0L12 2.69z"/>
+                        </svg>
+                    </div>
+                    <span class="stat-value" id="val-thirst">100%</span>
+                </div>
+
+                <!-- Energia / Estamina -->
+                <div class="status-item" id="stat-energy" data-stat="energy">
+                    <div class="ring-wrap">
+                        <svg class="ring-svg" viewBox="0 0 48 48">
+                            <circle class="ring-bg" cx="24" cy="24" r="20"></circle>
+                            <circle class="ring-fill ring-energy" cx="24" cy="24" r="20"></circle>
+                        </svg>
+                        <svg class="stat-icon icon-energy" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+                        </svg>
+                    </div>
+                    <span class="stat-value" id="val-energy">100%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BASE DIREITA: MICROFONE (VOICE READY) -->
+        <section class="hud-bottom-right">
+            <div id="hud-voice" class="voice-box">
+                <div class="voice-dots" id="voice-dots">
+                    <span class="v-dot active"></span>
+                    <span class="v-dot active"></span>
+                    <span class="v-dot"></span>
+                </div>
+                <svg class="voice-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/>
+                </svg>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
